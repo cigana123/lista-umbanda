@@ -54,7 +54,7 @@
      "name": "Como funciona a Lista de Umbanda da Casa da Cigana?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Você escolhe os itens e as quantidades, envia a lista e nós conferimos item por item com o fornecedor. Depois mandamos pelo WhatsApp o orçamento com o valor final e o frete. Você só paga depois de aprovar."
+      "text": "Você escolhe os itens e as quantidades e envia a lista. Nós conferimos item por item e depois mandamos pelo WhatsApp o orçamento com o valor final e o frete. Você só paga depois de aprovar."
      }
     },
     {
@@ -263,9 +263,19 @@
   .faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:400;color:var(--azul)}
   .faq details[open] summary::after{content:"−"}
   .faq details p{margin:0;padding:0 16px 15px;font-size:15px;line-height:1.5;color:var(--text2)}
+  .faq details p b{color:var(--azul);font-weight:600}
+  .destaques{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 26px}
+  .dq{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .dq .di{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center}
+  .dq .di svg{width:15px;height:15px}
+  .dq b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+  .dq small{display:block;font-size:13px;color:var(--text2);line-height:1.35;margin-top:3px}
+  @media (max-width:430px){ .destaques{gap:8px} .dq{padding:12px;flex-direction:column;gap:8px} }
   /* LISTAS-PRONTAS:CSS */
-  .prontas{display:flex;align-items:center;gap:12px;margin:18px 0 4px;min-width:0}
-  .prontas-tit{flex:none;font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+  .prontas-box{margin:18px 0 4px;display:grid;gap:8px}
+  .prontas{display:flex;align-items:center;gap:12px;min-width:0}
+  .prontas-tit{flex:none;width:96px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+  .kit .ke{margin-right:5px}
   .kwrap{position:relative;flex:1;min-width:0}
   .kits{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
   .kits::-webkit-scrollbar{display:none}
@@ -282,7 +292,7 @@
   .kseta svg{width:15px;height:15px}
   .kseta.esq{left:-4px} .kseta.dir{right:-4px}
   @media (hover:hover) and (pointer:fine){ .kwrap.tem-esq .kseta.esq,.kwrap.tem-dir .kseta.dir{display:grid} }
-  @media (max-width:430px){ .prontas{flex-direction:column;align-items:stretch;gap:6px} }
+  @media (max-width:430px){ .prontas{flex-direction:column;align-items:stretch;gap:5px} .prontas-tit{width:auto} }
   .aviso-kit{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;z-index:50;max-width:92vw;
     background:var(--azul);color:#fff;font-size:15px;font-weight:500;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:all .3s;text-align:center}
   .aviso-kit.on{opacity:1;transform:translate(-50%,0)}
@@ -311,12 +321,22 @@
     </div>
   </section>
   <!-- LISTAS-PRONTAS:INICIO -->
-  <div class="prontas">
-    <span class="prontas-tit">Listas prontas</span>
-    <div class="kwrap" id="kwrap">
-      <button class="kseta esq" id="kEsq" aria-label="Ver listas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="kits" id="kits"><a class="kit" href="lista-amaci/">Amaci</a><a class="kit" href="lista-baiano/">Baiano</a><a class="kit" href="lista-boiadeiro/">Boiadeiro</a><a class="kit" href="lista-caboclo/">Caboclo</a><a class="kit" href="lista-cigana/">Cigana</a><a class="kit" href="lista-eres/">Erês</a><a class="kit" href="lista-exu/">Exu</a><a class="kit" href="lista-iansa/">Iansã</a><a class="kit" href="lista-iemanja/">Iemanjá</a><a class="kit" href="lista-marinheiro/">Marinheiro</a><a class="kit" href="lista-nana/">Nanã</a><a class="kit" href="lista-obaluae/">Obaluaê</a><a class="kit" href="lista-ogum/">Ogum</a><a class="kit" href="lista-oxala/">Oxalá</a><a class="kit" href="lista-oxossi/">Oxóssi</a><a class="kit" href="lista-oxum/">Oxum</a><a class="kit" href="lista-pombagira/">Pombagira</a><a class="kit" href="lista-preto-velho/">Preto-velho</a><a class="kit" href="lista-xango/">Xangô</a><a class="kit" href="lista-ze-pilintra/">Zé Pilintra</a></div>
-      <button class="kseta dir" id="kDir" aria-label="Ver mais listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="prontas-box">
+    <div class="prontas">
+      <span class="prontas-tit">Por entidade</span>
+      <div class="kwrap">
+        <button class="kseta esq" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="kits"><a class="kit" href="lista-amaci/">Amaci</a><a class="kit" href="lista-baiano/">Baiano</a><a class="kit" href="lista-boiadeiro/">Boiadeiro</a><a class="kit" href="lista-caboclo/">Caboclo</a><a class="kit" href="lista-cigana/">Cigana</a><a class="kit" href="lista-eres/">Erês</a><a class="kit" href="lista-exu/">Exu</a><a class="kit" href="lista-iansa/">Iansã</a><a class="kit" href="lista-iemanja/">Iemanjá</a><a class="kit" href="lista-marinheiro/">Marinheiro</a><a class="kit" href="lista-nana/">Nanã</a><a class="kit" href="lista-obaluae/">Obaluaê</a><a class="kit" href="lista-ogum/">Ogum</a><a class="kit" href="lista-oxala/">Oxalá</a><a class="kit" href="lista-oxossi/">Oxóssi</a><a class="kit" href="lista-oxum/">Oxum</a><a class="kit" href="lista-pombagira/">Pombagira</a><a class="kit" href="lista-preto-velho/">Preto-velho</a><a class="kit" href="lista-xango/">Xangô</a><a class="kit" href="lista-ze-pilintra/">Zé Pilintra</a></div>
+        <button class="kseta dir" aria-label="Ver mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="prontas">
+      <span class="prontas-tit">Por intenção</span>
+      <div class="kwrap">
+        <button class="kseta esq" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="kits"><a class="kit" href="lista-abertura-de-caminhos/"><span class="ke">🔑</span>Abertura de caminhos</a><a class="kit" href="lista-amor/"><span class="ke">❤️</span>Amor</a><a class="kit" href="lista-atracao/"><span class="ke">🧲</span>Atração</a><a class="kit" href="lista-autoconhecimento/"><span class="ke">🧘</span>Autoconhecimento</a><a class="kit" href="lista-autoestima/"><span class="ke">🪞</span>Autoestima</a><a class="kit" href="lista-energia/"><span class="ke">🔥</span>Energia</a><a class="kit" href="lista-espiritualidade/"><span class="ke">✨</span>Espiritualidade</a><a class="kit" href="lista-harmonia/"><span class="ke">🏡</span>Harmonia</a><a class="kit" href="lista-limpeza-energetica/"><span class="ke">🌙</span>Limpeza energética</a><a class="kit" href="lista-paz/"><span class="ke">🕊️</span>Paz</a><a class="kit" href="lista-prosperidade/"><span class="ke">💰</span>Prosperidade</a><a class="kit" href="lista-protecao/"><span class="ke">🛡️</span>Proteção</a><a class="kit" href="lista-saude/"><span class="ke">🌿</span>Saúde</a><a class="kit" href="lista-sorte/"><span class="ke">🍀</span>Sorte</a><a class="kit" href="lista-sucesso/"><span class="ke">🏆</span>Sucesso</a><a class="kit" href="lista-transformacao/"><span class="ke">🦋</span>Transformação</a></div>
+        <button class="kseta dir" aria-label="Ver mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
     </div>
   </div>
   <!-- LISTAS-PRONTAS:FIM -->
@@ -339,13 +359,19 @@
 
   <p class="note">Valores estimados. O preço final, a disponibilidade e o frete são confirmados no WhatsApp antes do pagamento.</p>
   <section class="sobre">
+    <div class="destaques">
+      <div class="dq"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Só paga depois de aprovar</b><small>O orçamento chega no WhatsApp com valor final e frete.</small></div></div>
+      <div class="dq"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Conferimos item por item</b><small>Você recebe tudo certinho, do jeito que pediu.</small></div></div>
+      <div class="dq"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Enviamos para todo o Brasil</b><small>Frete calculado pelo seu CEP.</small></div></div>
+      <div class="dq"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Acompanhe pelo código</b><small>Da lista recebida até a entrega.</small></div></div>
+    </div>
     <h3>Perguntas frequentes</h3>
     <div class="faq">
-      <details><summary>Como funciona a Lista de Umbanda da Casa da Cigana?</summary><p>Você escolhe os itens e as quantidades, envia a lista e nós conferimos item por item com o fornecedor. Depois mandamos pelo WhatsApp o orçamento com o valor final e o frete. Você só paga depois de aprovar.</p></details>
-      <details><summary>Posso mandar a lista de obrigação do meu terreiro?</summary><p>Sim. Monte a lista com os itens do catálogo e use o campo de observação para o que não encontrar, para a cor da vela ou para a data em que você precisa do material.</p></details>
-      <details><summary>Vocês enviam para todo o Brasil?</summary><p>Sim. O frete é calculado pelo seu CEP e informado junto com o orçamento, antes do pagamento.</p></details>
-      <details><summary>O que tem no catálogo?</summary><p>Velas de 7 dias e palito, guias e fios de conta dos orixás e entidades, ervas secas e banhos prontos, defumadores e incensos, pembas, imagens, alguidares e quartinhas, ferramentas de orixá, roupas e tecidos de ração, acessórios das entidades, comidas de santo, essências e perfumes.</p></details>
-      <details><summary>Como acompanho o meu pedido?</summary><p>Ao enviar a lista você recebe um código. Com ele você acompanha cada etapa na página Acompanhar pedido: lista recebida, orçamento, pagamento, separação, envio e entrega.</p></details>
+      <details><summary>Como funciona a Lista de Umbanda da Casa da Cigana?</summary><p>Você escolhe os itens e as quantidades e envia a lista. Nós <b>conferimos item por item</b> e depois mandamos pelo WhatsApp o <b>orçamento com o valor final e o frete</b>. <b>Você só paga depois de aprovar.</b></p></details>
+      <details><summary>Posso mandar a lista de obrigação do meu terreiro?</summary><p><b>Sim.</b> Monte a lista com os itens do catálogo e use o <b>campo de observação</b> para o que não encontrar, para a cor da vela ou para a data em que você precisa do material.</p></details>
+      <details><summary>Vocês enviam para todo o Brasil?</summary><p><b>Sim.</b> O frete é calculado pelo seu CEP e informado junto com o orçamento, <b>antes do pagamento</b>.</p></details>
+      <details><summary>O que tem no catálogo?</summary><p><b>Mais de 400 itens:</b> velas de 7 dias e palito, guias e fios de conta dos orixás e entidades, ervas secas e banhos prontos, defumadores e incensos, pembas, imagens, alguidares e quartinhas, ferramentas de orixá, roupas e tecidos de ração, acessórios das entidades, comidas de santo, essências e perfumes.</p></details>
+      <details><summary>Como acompanho o meu pedido?</summary><p>Ao enviar a lista você recebe um <b>código</b>. Com ele você acompanha cada etapa na página <b>Acompanhar pedido</b>: lista recebida, orçamento, pagamento, separação, envio e entrega.</p></details>
     </div>
   </section>
 </main>
@@ -808,6 +834,10 @@ const PRODUTOS = [
   ["Essências e perfumes", "Spray de limpeza espiritual", 24.9],
 ];
 
+// catálogo sempre em ordem alfabética: categorias e itens de A a Z
+const ordemCat = [...new Set(PRODUTOS.map(p => p[0]))].sort((a, b) => a.localeCompare(b, "pt-BR", {sensitivity: "base"}));
+PRODUTOS.sort((a, b) => ordemCat.indexOf(a[0]) - ordemCat.indexOf(b[0]) || a[1].localeCompare(b[1], "pt-BR", {sensitivity: "base", numeric: true}));
+
 // ===== FUNCIONAMENTO =====
 const qtd = PRODUTOS.map(() => 0);
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
@@ -965,15 +995,14 @@ pills(); render(); summary();
 
 // LISTAS-PRONTAS:JS
 // faixa de listas prontas: setas e rodinha do mouse no computador
-(function(){
-  const k = $("kits"), w = $("kwrap");
-  if (!k) return;
+document.querySelectorAll(".kwrap").forEach(w => {
+  const k = w.querySelector(".kits");
   const at = () => { w.classList.toggle("tem-esq", k.scrollLeft > 4); w.classList.toggle("tem-dir", k.scrollLeft + k.clientWidth < k.scrollWidth - 4); };
   k.addEventListener("scroll", at, {passive:true}); addEventListener("resize", at); at();
-  $("kEsq").onclick = () => k.scrollBy({left: -k.clientWidth * .7, behavior: "smooth"});
-  $("kDir").onclick = () => k.scrollBy({left:  k.clientWidth * .7, behavior: "smooth"});
+  w.querySelector(".esq").onclick = () => k.scrollBy({left: -k.clientWidth * .7, behavior: "smooth"});
+  w.querySelector(".dir").onclick = () => k.scrollBy({left:  k.clientWidth * .7, behavior: "smooth"});
   k.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && k.scrollWidth > k.clientWidth){ e.preventDefault(); k.scrollBy({left: e.deltaY}); } }, {passive:false});
-})();
+});
 // recebe uma lista pronta vinda das páginas de tema (endereço com #kit=...)
 (function(){
   const m = location.hash.match(/^#kit=(.+)$/);
