@@ -297,14 +297,17 @@ async function pedir(url, opt, tentativas = 3){
 // ===== ORÇAMENTO E PIX (cliente confirma com os 4 últimos dígitos do WhatsApp) =====
 const brl = v => (+v || 0).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
 let ORC = null, COD = "";
-const fimSalvo = cod => { try { return sessionStorage.getItem("fim_" + cod) || ""; } catch(e){ return ""; } };
+const fimSalvo = cod => { try { return localStorage.getItem("fim_" + cod) || sessionStorage.getItem("fim_" + cod) || ""; } catch(e){ return ""; } };
+const entregaSalva = cod => { try { return localStorage.getItem("entrega_" + cod) || ""; } catch(e){ return ""; } };
 
 async function abrirOrcamento(fim){
   $("acao").classList.add("carregando");
   try {
     const r = await pedir(CONSULTA_URL + "?codigo=" + encodeURIComponent(COD) + "&fim=" + encodeURIComponent(fim));
-    if (!r.ok){ ORC = null; desenharAcao(r.erro || "Não foi possível abrir o orçamento."); return; }
-    try { sessionStorage.setItem("fim_" + COD, fim); } catch(e){}
+    if (!r.ok){ ORC = null; try { localStorage.removeItem("fim_" + COD); } catch(e){} desenharAcao(r.erro || "Não foi possível abrir o orçamento."); return; }
+    try { localStorage.setItem("fim_" + COD, fim); } catch(e){}
+    const es = entregaSalva(COD);
+    if (!ESCOLHA && es && (r.entregas || []).some(f => f.id === es)) ESCOLHA = es;
     ORC = Object.assign(r, {fim}); desenharAcao();
   } catch(e){ desenharAcao("Sem conexão agora. Tente de novo em instantes."); }
   finally { $("acao").classList.remove("carregando"); }
@@ -440,7 +443,7 @@ document.addEventListener("submit", e => {
   abrirOrcamento(f);
 });
 document.addEventListener("click", e => {
-  const fr = e.target.closest("[data-frete]"); if (fr && ORC){ ESCOLHA = fr.dataset.frete; desenharAcao(); return; }
+  const fr = e.target.closest("[data-frete]"); if (fr && ORC){ ESCOLHA = fr.dataset.frete; try { localStorage.setItem("entrega_" + COD, ESCOLHA); } catch(e){} desenharAcao(); return; }
   const b = e.target.closest("[data-acao]"); if (!b || !ORC || b.disabled) return;
   if (b.dataset.acao === "paguei"){
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Paguei o Pix do pedido ${COD} (${brl(ORC.total)}). Segue o comprovante:`)}`, "_blank");

@@ -923,7 +923,32 @@ function summary(){
   $("count").textContent = un ? `${un} ${un === 1 ? "item" : "itens"} · total estimado` : "Sua lista está vazia";
   $("total").textContent = brl(tot);
   $("review").disabled = !un;
+  guardarRascunho();
 }
+
+// rascunho: a lista e os dados ficam salvos no aparelho, mesmo se a página for atualizada
+const RASCUNHO = "listaRascunho";
+function lerRascunho(){
+  try { const r = JSON.parse(localStorage.getItem(RASCUNHO) || "null"); return r && Date.now() - r.t < 7 * 864e5 ? r : null; } catch(e){ return null; }
+}
+function guardarRascunho(){
+  try {
+    const r = lerRascunho() || {dados: {}};
+    r.itens = {}; PRODUTOS.forEach((p, i) => { if (qtd[i]) r.itens[p[1]] = qtd[i]; });
+    r.t = Date.now(); localStorage.setItem(RASCUNHO, JSON.stringify(r));
+  } catch(e){}
+}
+function guardarDado(id, v){
+  try { const r = lerRascunho() || {itens: {}}; r.dados = r.dados || {}; r.dados[id] = v; r.t = Date.now(); localStorage.setItem(RASCUNHO, JSON.stringify(r)); } catch(e){}
+}
+function preencherDados(){
+  const r = lerRascunho(); if (!r || !r.dados) return;
+  ["nome", "zap", "cep", "obs"].forEach(id => { const el = $(id); if (el && !el.value && r.dados[id]) el.value = r.dados[id]; });
+}
+(function(){
+  const r = lerRascunho(); if (!r || !r.itens) return;
+  PRODUTOS.forEach((p, i) => { if (r.itens[p[1]]) qtd[i] = Math.min(999, +r.itens[p[1]] || 0); });
+})();
 
 $("q").addEventListener("input", render);
 $("clear").onclick = () => { $("q").value = ""; render(); $("q").focus(); };
@@ -946,6 +971,8 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
 function ligarCep(){
   $("sheetTitle").textContent = "Sua lista";
+  preencherDados();
+  ["nome", "zap", "cep", "obs"].forEach(id => $(id).addEventListener("input", e => guardarDado(id, e.target.value)));
   $("zap").addEventListener("input", e => {
     const v = e.target.value.replace(/\D/g, "").slice(0, 11);
     e.target.value = v.length > 6 ? `(${v.slice(0,2)}) ${v.slice(2, v.length - 4)}-${v.slice(-4)}` : v.length > 2 ? `(${v.slice(0,2)}) ${v.slice(2)}` : v;
@@ -990,6 +1017,8 @@ async function enviar(){
     if (!r) throw ultimoErro || new Error("network");
     if (!r.ok) throw new Error(r.erro || "erro");
     const codigo = r.codigo; window.envioId = null;
+    qtd.fill(0); render(); summary();
+    try { const rr = lerRascunho(); if (rr){ rr.dados = {nome: nome, zap: $("zap").value}; localStorage.setItem(RASCUNHO, JSON.stringify(rr)); } } catch(e){}
     try { const L = JSON.parse(localStorage.getItem("meusPedidos") || "[]").filter(c => c !== codigo); L.unshift(codigo); localStorage.setItem("meusPedidos", JSON.stringify(L.slice(0, 10))); } catch(e){}
     try { navigator.clipboard && navigator.clipboard.writeText(codigo).catch(() => {}); } catch(e){}
     document.querySelector(".sheet-body").innerHTML = `<div class="done-view">
