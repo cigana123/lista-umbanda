@@ -44,7 +44,7 @@
   .step small{font-size:12px;color:var(--text3);line-height:1.3;display:block;margin-top:2px}
 
   /* Busca + categorias */
-  .tools{position:sticky;top:52px;z-index:15;background:rgba(245,245,247,.72);
+  .tools{position:sticky;top:58px;z-index:15;background:rgba(245,245,247,.72);
     backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:12px 0 10px}
   .search{position:relative}
   .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text3)}
@@ -56,6 +56,21 @@
     border:0;background:rgba(0,0,0,.25);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:none}
   .seg{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding-bottom:2px}
   .seg::-webkit-scrollbar{display:none}
+  .segwrap{position:relative}
+  .seta{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;margin-top:5px;
+    border:0;border-radius:50%;background:#fff;color:var(--azul);cursor:pointer;place-items:center;
+    box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(0,0,0,.12);transition:transform .15s,background .15s}
+  .seta:hover{background:var(--azul);color:#fff}
+  .seta:active{transform:translateY(-50%) scale(.92)}
+  .seta svg{width:18px;height:18px}
+  .seta.esq{left:-6px} .seta.dir{right:-6px}
+  .segwrap::before,.segwrap::after{content:"";position:absolute;top:10px;bottom:2px;width:56px;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s}
+  .segwrap::before{left:0;background:linear-gradient(90deg,var(--bg) 40%,transparent)}
+  .segwrap::after{right:0;background:linear-gradient(270deg,var(--bg) 40%,transparent)}
+  @media (hover:hover) and (pointer:fine){
+    .segwrap.tem-esq .seta.esq,.segwrap.tem-dir .seta.dir{display:grid}
+    .segwrap.tem-esq::before,.segwrap.tem-dir::after{opacity:1}
+  }
   .pill{flex:none;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;
     background:var(--card);color:var(--text);box-shadow:0 0 0 1px var(--line) inset;transition:all .2s}
   .pill.on{background:var(--azul);color:#fff;box-shadow:none}
@@ -176,7 +191,11 @@
       <input id="q" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search">
       <button class="clear" id="clear" aria-label="Limpar">✕</button>
     </div>
-    <div class="seg" id="seg"></div>
+    <div class="segwrap" id="segwrap">
+      <button class="seta esq" id="setaEsq" aria-label="Ver categorias anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="seg" id="seg"></div>
+      <button class="seta dir" id="setaDir" aria-label="Ver mais categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
   </div>
 
   <div id="list"></div>
@@ -660,7 +679,25 @@ function pills(){
     b.onclick = () => { cat = c; pills(); render(); };
     $("seg").appendChild(b);
   });
+  requestAnimationFrame(setas);
 }
+
+// setas para rolar as categorias no computador
+function setas(){
+  const s = $("seg"), w = $("segwrap");
+  w.classList.toggle("tem-esq", s.scrollLeft > 4);
+  w.classList.toggle("tem-dir", s.scrollLeft + s.clientWidth < s.scrollWidth - 4);
+}
+$("seg").addEventListener("scroll", setas, {passive:true});
+window.addEventListener("resize", setas);
+$("setaEsq").onclick = () => $("seg").scrollBy({left: -$("seg").clientWidth * .7, behavior: "smooth"});
+$("setaDir").onclick = () => $("seg").scrollBy({left:  $("seg").clientWidth * .7, behavior: "smooth"});
+// rodinha do mouse também rola a faixa para o lado
+$("seg").addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && $("seg").scrollWidth > $("seg").clientWidth){
+    e.preventDefault(); $("seg").scrollBy({left: e.deltaY});
+  }
+}, {passive:false});
 
 function control(i){
   if (!qtd[i]) return `<button class="add" data-i="${i}" data-a="+" aria-label="Adicionar">+</button>`;
