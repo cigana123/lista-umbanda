@@ -8,7 +8,8 @@
 <style>
   :root{
     --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --text2:#6e6e73; --text3:#86868b;
-    --line:rgba(0,0,0,.08); --fill:#f2f2f4; --accent:#8a1c2b; --accent-soft:rgba(138,28,43,.08);
+    --line:rgba(0,0,0,.08); --fill:#f2f2f4; --accent:#1f3d9c; --accent-soft:rgba(31,61,156,.08);
+    --azul:#1f3d9c; --laranja:#e88411;
     --green:#1e8e3e; --green-soft:rgba(30,142,62,.1);
     --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
   }
@@ -23,7 +24,7 @@
     backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
   .brand{font-size:13px;font-weight:600;letter-spacing:.02em}
-  .brand span{color:var(--accent)}
+  .brand span{color:var(--azul)}
   .nav a{font-size:13px;color:var(--text2);text-decoration:none}
 
   .hero{padding:28px 0 18px}
@@ -51,7 +52,7 @@
   .badge.ok{background:var(--green-soft);color:var(--green)}
 
   .bar{height:6px;background:var(--fill);border-radius:999px;margin:18px 0 4px;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#c0394d);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#3d63d6);transition:width .8s cubic-bezier(.2,.8,.2,1)}
   .bar.done i{background:var(--green)}
   .eta{display:flex;justify-content:space-between;font-size:13px;color:var(--text3)}
 
@@ -66,7 +67,7 @@
   li.now .dot{background:#fff;box-shadow:0 0 0 2px var(--accent) inset}
   li.now .dot svg,li.todo .dot svg{display:none}
   li.now .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,28,43,.45)}70%{box-shadow:0 0 0 9px rgba(138,28,43,0)}100%{box-shadow:0 0 0 0 rgba(138,28,43,0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,61,156,.45)}70%{box-shadow:0 0 0 9px rgba(31,61,156,0)}100%{box-shadow:0 0 0 0 rgba(31,61,156,0)}}
   .final li.done .dot{background:var(--green)}
   .final li.done:not(:last-child)::after{background:var(--green)}
   .step-t{font-size:16px;font-weight:600;line-height:1.3}
@@ -84,7 +85,13 @@
   .items .li span:last-child{color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
   .items .tot{font-weight:700}
   .items .tot span:last-child{color:var(--text)}
-  .obs{font-size:14px;color:var(--text2);line-height:1.45;background:var(--fill);border-radius:12px;padding:12px 14px;margin-top:12px}
+  .obs{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(31,61,156,.08),rgba(232,132,17,.10));box-shadow:0 0 0 1px rgba(31,61,156,.16) inset;border-left:4px solid var(--laranja);
+    animation:rise .45s .1s cubic-bezier(.2,.8,.2,1) both}
+  .obs .oi{flex:none;width:36px;height:36px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center}
+  .obs .oi svg{width:18px;height:18px}
+  .obs .ot{font-size:12px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.06em;margin:1px 0 3px}
+  .obs .om{font-size:16px;font-weight:500;color:var(--text);line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
 
   .help{display:flex;align-items:center;gap:12px;text-decoration:none}
   .help .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
@@ -139,6 +146,7 @@ const ETAPAS = [
 const $ = id => document.getElementById(id);
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const zap = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const sino = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 async function buscar(cod){
@@ -178,7 +186,7 @@ function render(cod, p){
       </div>
       <div class="bar${fim ? " done" : ""}"><i style="width:0"></i></div>
       <div class="eta"><span>Etapa ${n} de ${ETAPAS.length}</span><span>${p.previsao && !fim ? "Previsão de entrega: " + esc(p.previsao) : ""}</span></div>
-      ${p.obs ? `<div class="obs">${esc(p.obs)}</div>` : ""}
+      ${p.obs ? `<div class="obs"><div class="oi">${sino}</div><div><div class="ot">Recado da loja</div><div class="om">${esc(p.obs)}</div></div></div>` : ""}
       <ul class="timeline${fim ? " final" : ""}">${linhas}</ul>
     </div>
     ${itens ? `<div class="card items"><p class="sec">Itens da lista</p>${itens}
