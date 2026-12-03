@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<title>Acompanhar pedido – Casa da Cigana</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --text2:#6e6e73; --text3:#86868b;
+    --line:rgba(0,0,0,.08); --fill:#f2f2f4; --accent:#8a1c2b; --accent-soft:rgba(138,28,43,.08);
+    --green:#1e8e3e; --green-soft:rgba(30,142,62,.1);
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Inter",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.01em;padding-bottom:60px}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.72);
+    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+  .brand{font-size:13px;font-weight:600;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  .nav a{font-size:13px;color:var(--text2);text-decoration:none}
+
+  .hero{padding:28px 0 18px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 6px}
+  h1{font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:0}
+  .hero p{font-size:17px;color:var(--text2);margin:10px 0 0;line-height:1.45}
+
+  .lookup{display:flex;gap:10px;margin-top:20px}
+  .lookup input{flex:1;min-width:0;height:50px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+    padding:0 16px;font-size:17px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;outline:none;color:var(--text)}
+  .lookup input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:var(--text3)}
+  .lookup input:focus{box-shadow:0 0 0 2px var(--accent)}
+  .btn{height:50px;border:0;border-radius:14px;padding:0 20px;background:var(--text);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  .btn:active{transform:scale(.97)}
+  .msg{font-size:14px;color:var(--accent);margin:10px 2px 0;min-height:20px}
+
+  .card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:16px;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top > div{flex:1;min-width:0}
+  .code{font-size:13px;color:var(--text3);font-weight:500;letter-spacing:.04em}
+  .status{font-size:26px;font-weight:700;letter-spacing:-.025em;margin:4px 0 0;line-height:1.15}
+  .sub{font-size:15px;color:var(--text2);margin-top:6px;line-height:1.4}
+  .badge{flex:none;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .badge.ok{background:var(--green-soft);color:var(--green)}
+
+  .bar{height:6px;background:var(--fill);border-radius:999px;margin:18px 0 4px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#c0394d);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .bar.done i{background:var(--green)}
+  .eta{display:flex;justify-content:space-between;font-size:13px;color:var(--text3)}
+
+  .timeline{list-style:none;margin:6px 0 0;padding:0}
+  .timeline li{display:flex;gap:14px;position:relative;padding:14px 0 0}
+  .timeline li:not(:last-child)::after{content:"";position:absolute;left:11px;top:40px;bottom:-14px;width:2px;background:var(--fill)}
+  .timeline li.done:not(:last-child)::after{background:var(--accent)}
+  .dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fill);display:grid;place-items:center;position:relative;z-index:1}
+  .dot svg{width:13px;height:13px;color:#fff;opacity:0}
+  li.done .dot{background:var(--accent)}
+  li.done .dot svg{opacity:1}
+  li.now .dot{background:#fff;box-shadow:0 0 0 2px var(--accent) inset}
+  li.now .dot svg,li.todo .dot svg{display:none}
+  li.now .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,28,43,.45)}70%{box-shadow:0 0 0 9px rgba(138,28,43,0)}100%{box-shadow:0 0 0 0 rgba(138,28,43,0)}}
+  .final li.done .dot{background:var(--green)}
+  .final li.done:not(:last-child)::after{background:var(--green)}
+  .step-t{font-size:16px;font-weight:600;line-height:1.3}
+  li.todo .step-t{color:var(--text3);font-weight:500}
+  .step-d{font-size:13px;color:var(--text3);margin-top:2px}
+  .step-x{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.4}
+
+  .track{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--fill);border-radius:12px;padding:10px 12px}
+  .track code{flex:1;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;letter-spacing:.04em}
+  .mini{border:0;border-radius:9px;padding:7px 11px;background:var(--card);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px var(--line) inset;text-decoration:none;white-space:nowrap}
+
+  .sec{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+  .items .li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:15px;border-top:1px solid var(--line)}
+  .items .li:first-of-type{border-top:0}
+  .items .li span:last-child{color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .items .tot{font-weight:700}
+  .items .tot span:last-child{color:var(--text)}
+  .obs{font-size:14px;color:var(--text2);line-height:1.45;background:var(--fill);border-radius:12px;padding:12px 14px;margin-top:12px}
+
+  .help{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .help .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
+  .help .ic svg{width:22px;height:22px}
+  .help b{display:block;font-size:16px}
+  .help small{font-size:13px;color:var(--text2)}
+  .help .chev{margin-left:auto;color:var(--text3);font-size:20px}
+
+  .demo{font-size:12px;color:var(--text3);text-align:center;margin-top:22px;line-height:1.5}
+  .demo button{border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:0 2px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <div class="brand">Casa da <span>Cigana</span></div>
+  <a href="index.html">Fazer uma lista</a>
+</div></nav>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Lista de Umbanda</p>
+    <h1>Acompanhe seu pedido.</h1>
+    <p>Digite o código que você recebeu ao enviar a sua lista.</p>
+    <form class="lookup" id="form">
+      <input id="code" placeholder="Ex.: UMB-4821" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+      <button class="btn" type="submit">Ver</button>
+    </form>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <div id="out"></div>
+</main>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+const WHATSAPP = "5521995915471";
+
+// Planilha Google "Pedidos – Lista de Umbanda (Casa da Cigana)", publicada como CSV.
+// Colunas: Código | Etapa | Itens (;) | Total | Previsão | Rastreio | Observação | datas de cada etapa (6 colunas)
+// Se ficar vazio, a página usa os pedidos de exemplo abaixo.
+const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTL-glMSTwFgsStNSxHTtUIUNmtER6nEh1nXddWfO_lc4HQRsU0aqlMcseXOV5I8XOWbiuPpr7YugF5/pub?gid=0&single=true&output=csv";
+
+const ETAPAS = [
+  {t:"Lista recebida",            x:"Recebemos sua lista e já estamos conferindo."},
+  {t:"Orçamento enviado",         x:"Mandamos o valor final e o frete pelo WhatsApp."},
+  {t:"Pagamento confirmado",      x:"Tudo certo com o pagamento."},
+  {t:"Separando seu pedido",      x:"Seus itens estão sendo separados e embalados."},
+  {t:"Enviado",                   x:"Seu pedido está a caminho."},
+  {t:"Entregue",                  x:"Pedido entregue. Axé!"},
+];
+
+const EXEMPLOS = {
+  "UMB-4821": {etapa:5, itens:"2x Vela de 7 dias branca;1x Guia de Oxalá · branca;3x Banho de arruda e guiné;1x Alguidar de barro médio",
+    total:"R$ 68,30", previsao:"10/12", rastreio:"AA123456789BR", datas:"28/11 14:02|28/11 16:40|29/11 09:15|01/12 11:30|02/12 17:05", obs:""},
+  "UMB-1307": {etapa:2, itens:"4x Vela de 7 dias vermelha;2x Charuto;1x Fita de cetim · rolo", total:"R$ 55,60",
+    previsao:"", rastreio:"", datas:"02/12 10:21|02/12 15:48", obs:"A vela vermelha está em falta no fornecedor. Sugerimos a de 7 dias vermelha e branca, mesmo preço."},
+  "UMB-9050": {etapa:6, itens:"1x Pemba branca;1x Pó de pemba · pacote;2x Incenso de arruda · caixa", total:"R$ 23,50",
+    previsao:"", rastreio:"AB987654321BR", datas:"20/11 09:00|20/11 11:12|20/11 13:40|21/11 10:05|22/11 16:30|26/11 12:44", obs:""},
+};
+
+// ===== FUNCIONAMENTO =====
+const $ = id => document.getElementById(id);
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const zap = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function parseCSV(txt){
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < txt.length; i++){
+    const c = txt[i];
+    if (q){ if (c === '"' && txt[i+1] === '"'){ cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ","){ row.push(cell); cell = ""; }
+    else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+async function buscar(cod){
+  if (!PLANILHA_CSV) return EXEMPLOS[cod] || null;
+  const res = await fetch(PLANILHA_CSV + (PLANILHA_CSV.includes("?") ? "&" : "?") + "t=" + Date.now());
+  const rows = parseCSV(await res.text()).slice(1);
+  const r = rows.find(r => (r[0] || "").trim().toUpperCase() === cod);
+  if (!r) return null;
+  const nomes = ["lista recebida","orcamento enviado","pagamento confirmado","separando","enviado","entregue"];
+  const et = (r[1] || "").trim();
+  let etapa = /^\d+$/.test(et) ? +et : nomes.indexOf(et.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()) + 1;
+  if (!etapa) etapa = 1;
+  return {etapa, itens:r[2] || "", total:r[3] || "", previsao:r[4] || "", rastreio:r[5] || "", obs:r[6] || "",
+    datas:r.slice(7, 13).map(x => (x || "").trim()).join("|")};
+}
+
+function render(cod, p){
+  const n = Math.min(Math.max(p.etapa, 1), ETAPAS.length);
+  const fim = n === ETAPAS.length;
+  const datas = (p.datas || "").split("|").map(s => s.trim());
+  const pct = Math.round((n - 1) / (ETAPAS.length - 1) * 100);
+  const atual = ETAPAS[n - 1];
+
+  const linhas = ETAPAS.map((e, i) => {
+    const k = i + 1, cls = k < n || (fim && k === n) ? "done" : k === n ? "now" : "todo";
+    let extra = "";
+    if (k === n && !fim) extra = `<div class="step-x">${esc(e.x)}</div>`;
+    if (k === 5 && p.rastreio && n >= 5) extra += `<div class="track"><code>${esc(p.rastreio)}</code>
+      <button class="mini" data-copy="${esc(p.rastreio)}">Copiar</button>
+      <a class="mini" href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener">Correios</a></div>`;
+    return `<li class="${cls}"><div class="dot">${check}</div><div>
+      <div class="step-t">${esc(e.t)}</div>${datas[i] && k <= n ? `<div class="step-d">${esc(datas[i])}</div>` : ""}${extra}</div></li>`;
+  }).join("");
+
+  const itens = (p.itens || "").split(";").map(s => s.trim()).filter(Boolean)
+    .map(s => `<div class="li"><span>${esc(s)}</span><span></span></div>`).join("");
+
+  const ajuda = `Olá! Tenho uma dúvida sobre o pedido ${cod}.`;
+  $("out").innerHTML = `
+    <div class="card">
+      <div class="top">
+        <div><div class="code">PEDIDO ${esc(cod)}</div><div class="status">${esc(atual.t)}</div>
+          <div class="sub">${fim ? "Obrigado por comprar com a Casa da Cigana." : esc(atual.x)}</div></div>
+        <span class="badge${fim ? " ok" : ""}">${fim ? "Concluído" : "Em andamento"}</span>
+      </div>
+      <div class="bar${fim ? " done" : ""}"><i style="width:0"></i></div>
+      <div class="eta"><span>Etapa ${n} de ${ETAPAS.length}</span><span>${p.previsao && !fim ? "Previsão de entrega: " + esc(p.previsao) : ""}</span></div>
+      ${p.obs ? `<div class="obs">${esc(p.obs)}</div>` : ""}
+      <ul class="timeline${fim ? " final" : ""}">${linhas}</ul>
+    </div>
+    ${itens ? `<div class="card items"><p class="sec">Itens da lista</p>${itens}
+      ${p.total ? `<div class="li tot"><span>Total</span><span>${esc(p.total)}</span></div>` : ""}</div>` : ""}
+    <div class="card"><a class="help" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(ajuda)}" target="_blank" rel="noopener">
+      <div class="ic">${zap}</div><div><b>Falar com a loja</b><small>Tire dúvidas pelo WhatsApp</small></div><span class="chev">›</span></a></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { $("out").querySelector(".bar i").style.width = pct + "%"; }));
+}
+
+async function consultar(cod){
+  cod = cod.trim().toUpperCase().replace(/\s+/g, "");
+  if (!cod) return;
+  if (/^\d+$/.test(cod)) cod = "UMB-" + cod;
+  $("code").value = cod;
+  $("msg").textContent = "";
+  try {
+    const p = await buscar(cod);
+    if (!p){ $("out").innerHTML = ""; $("msg").textContent = "Não encontramos esse código. Confira e tente de novo."; return; }
+    render(cod, p);
+    history.replaceState(null, "", "#" + cod);
+  } catch(e){ $("msg").textContent = "Não foi possível consultar agora. Tente de novo em instantes."; }
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); consultar($("code").value); });
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-demo]"); if (d){ consultar(d.dataset.demo); return; }
+  const c = e.target.closest("[data-copy]");
+  if (c){ navigator.clipboard?.writeText(c.dataset.copy); c.textContent = "Copiado"; setTimeout(() => c.textContent = "Copiar", 1500); }
+});
+const inicial = new URLSearchParams(location.search).get("codigo") || location.hash.slice(1);
+if (inicial) consultar(decodeURIComponent(inicial));
+</script>
+</body>
+</html>
