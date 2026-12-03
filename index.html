@@ -912,7 +912,9 @@ $("list").addEventListener("click", e => {
   summary();
 });
 
-const chosen = () => PRODUTOS.map((p, i) => [p, qtd[i]]).filter(([, q]) => q > 0);
+// a lista do cliente sempre em ordem alfabética (A-Z), não importa a ordem em que os itens foram adicionados
+const chosen = () => PRODUTOS.map((p, i) => [p, qtd[i]]).filter(([, q]) => q > 0)
+  .sort((a, b) => a[0][1].localeCompare(b[0][1], "pt-BR", {sensitivity: "base", numeric: true}));
 
 function summary(){
   const s = chosen();
