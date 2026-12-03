@@ -263,6 +263,30 @@
   .faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:400;color:var(--azul)}
   .faq details[open] summary::after{content:"−"}
   .faq details p{margin:0;padding:0 16px 15px;font-size:15px;line-height:1.5;color:var(--text2)}
+  /* LISTAS-PRONTAS:CSS */
+  .prontas{display:flex;align-items:center;gap:12px;margin:18px 0 4px;min-width:0}
+  .prontas-tit{flex:none;font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+  .kwrap{position:relative;flex:1;min-width:0}
+  .kits{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+  .kits::-webkit-scrollbar{display:none}
+  .kit{flex:none;text-decoration:none;color:var(--text);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;
+    background:var(--card);box-shadow:0 0 0 1px var(--line) inset;transition:background .15s,color .15s}
+  .kit:hover{background:var(--azul);color:#fff}
+  .kwrap::before,.kwrap::after{content:"";position:absolute;top:0;bottom:0;width:40px;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s}
+  .kwrap::before{left:0;background:linear-gradient(90deg,var(--bg) 30%,transparent)}
+  .kwrap::after{right:0;background:linear-gradient(270deg,var(--bg) 30%,transparent)}
+  .kwrap.tem-esq::before,.kwrap.tem-dir::after{opacity:1}
+  .kseta{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border:0;border-radius:50%;
+    background:#fff;color:var(--azul);cursor:pointer;place-items:center;box-shadow:0 0 0 1px var(--line),0 3px 10px rgba(0,0,0,.12)}
+  .kseta:hover{background:var(--azul);color:#fff}
+  .kseta svg{width:15px;height:15px}
+  .kseta.esq{left:-4px} .kseta.dir{right:-4px}
+  @media (hover:hover) and (pointer:fine){ .kwrap.tem-esq .kseta.esq,.kwrap.tem-dir .kseta.dir{display:grid} }
+  @media (max-width:430px){ .prontas{flex-direction:column;align-items:stretch;gap:6px} }
+  .aviso-kit{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;z-index:50;max-width:92vw;
+    background:var(--azul);color:#fff;font-size:15px;font-weight:500;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:all .3s;text-align:center}
+  .aviso-kit.on{opacity:1;transform:translate(-50%,0)}
+  /* LISTAS-PRONTAS:CSS-FIM */
 </style>
 </head>
 <body>
@@ -286,6 +310,16 @@
       <div class="step"><div class="n">3</div><div><b>Receba o orçamento</b><small>Com valor final e frete</small></div></div>
     </div>
   </section>
+  <!-- LISTAS-PRONTAS:INICIO -->
+  <div class="prontas">
+    <span class="prontas-tit">Listas prontas</span>
+    <div class="kwrap" id="kwrap">
+      <button class="kseta esq" id="kEsq" aria-label="Ver listas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="kits" id="kits"><a class="kit" href="lista-amaci/">Amaci</a><a class="kit" href="lista-baiano/">Baiano</a><a class="kit" href="lista-boiadeiro/">Boiadeiro</a><a class="kit" href="lista-caboclo/">Caboclo</a><a class="kit" href="lista-cigana/">Cigana</a><a class="kit" href="lista-eres/">Erês</a><a class="kit" href="lista-exu/">Exu</a><a class="kit" href="lista-iansa/">Iansã</a><a class="kit" href="lista-iemanja/">Iemanjá</a><a class="kit" href="lista-marinheiro/">Marinheiro</a><a class="kit" href="lista-nana/">Nanã</a><a class="kit" href="lista-obaluae/">Obaluaê</a><a class="kit" href="lista-ogum/">Ogum</a><a class="kit" href="lista-oxala/">Oxalá</a><a class="kit" href="lista-oxossi/">Oxóssi</a><a class="kit" href="lista-oxum/">Oxum</a><a class="kit" href="lista-pombagira/">Pombagira</a><a class="kit" href="lista-preto-velho/">Preto-velho</a><a class="kit" href="lista-xango/">Xangô</a><a class="kit" href="lista-ze-pilintra/">Zé Pilintra</a></div>
+      <button class="kseta dir" id="kDir" aria-label="Ver mais listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <!-- LISTAS-PRONTAS:FIM -->
 
   <div class="tools">
     <div class="search">
@@ -928,6 +962,40 @@ async function enviar(){
 }
 
 pills(); render(); summary();
+
+// LISTAS-PRONTAS:JS
+// faixa de listas prontas: setas e rodinha do mouse no computador
+(function(){
+  const k = $("kits"), w = $("kwrap");
+  if (!k) return;
+  const at = () => { w.classList.toggle("tem-esq", k.scrollLeft > 4); w.classList.toggle("tem-dir", k.scrollLeft + k.clientWidth < k.scrollWidth - 4); };
+  k.addEventListener("scroll", at, {passive:true}); addEventListener("resize", at); at();
+  $("kEsq").onclick = () => k.scrollBy({left: -k.clientWidth * .7, behavior: "smooth"});
+  $("kDir").onclick = () => k.scrollBy({left:  k.clientWidth * .7, behavior: "smooth"});
+  k.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && k.scrollWidth > k.clientWidth){ e.preventDefault(); k.scrollBy({left: e.deltaY}); } }, {passive:false});
+})();
+// recebe uma lista pronta vinda das páginas de tema (endereço com #kit=...)
+(function(){
+  const m = location.hash.match(/^#kit=(.+)$/);
+  if (!m) return;
+  try {
+    const kit = JSON.parse(decodeURIComponent(m[1]));
+    let n = 0;
+    kit.i.forEach(([nome, q]) => { const i = PRODUTOS.findIndex(p => p[1] === nome); if (i >= 0){ qtd[i] = q; n += q; } });
+    history.replaceState(null, "", location.pathname + location.search);
+    if (!n) return;
+    render(); summary();
+    const a = document.createElement("div");
+    a.className = "aviso-kit";
+    a.textContent = `Lista de ${kit.k} adicionada: ${n} itens. Ajuste o que quiser e toque em Revisar.`;
+    document.body.appendChild(a);
+    requestAnimationFrame(() => a.classList.add("on"));
+    setTimeout(() => { a.classList.remove("on"); setTimeout(() => a.remove(), 400); }, 5000);
+    const primeiro = document.querySelector(".row.sel");
+    if (primeiro) setTimeout(() => primeiro.scrollIntoView({behavior: "smooth", block: "center"}), 300);
+  } catch(_){}
+})();
+// LISTAS-PRONTAS:JS-FIM
 </script>
 </body>
 </html>
