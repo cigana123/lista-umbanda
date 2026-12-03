@@ -9,6 +9,7 @@
   :root{
     --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --text2:#6e6e73; --text3:#86868b;
     --line:rgba(0,0,0,.08); --fill:#f2f2f4; --accent:#1f3d9c; --accent-soft:rgba(31,61,156,.08);
+    --azul:#1f3d9c; --laranja:#e88411;
     --green:#1e8e3e; --radius:20px;
     --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
   }
@@ -21,19 +22,19 @@
   .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 
   /* Topo */
-  .nav{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.72);
-    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid transparent;transition:border-color .2s}
+  .nav{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line),0 4px 16px rgba(0,0,0,.04)}
   .nav.scrolled{border-bottom-color:var(--line)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
-  .brand{font-size:13px;font-weight:600;letter-spacing:.02em}
-  .brand span{color:var(--accent)}
-  .nav-link{font-size:13px;color:var(--text2);text-decoration:none}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .brand span{color:var(--azul)}
+  .nav-link{font-size:14px;font-weight:600;color:#fff;background:var(--azul);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
 
   .hero{padding:28px 0 8px}
   .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 6px}
   .hero h1{font-size:clamp(34px,8vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:0}
   .hero p{font-size:17px;line-height:1.45;color:var(--text2);margin:12px 0 0;max-width:520px}
+  .hero p b{color:var(--text);font-weight:600}
+  .hero .eyebrow{color:var(--accent);margin:0 0 6px}
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 8px}
   .step{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
@@ -57,7 +58,7 @@
   .seg::-webkit-scrollbar{display:none}
   .pill{flex:none;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;
     background:var(--card);color:var(--text);box-shadow:0 0 0 1px var(--line) inset;transition:all .2s}
-  .pill.on{background:var(--text);color:#fff;box-shadow:none}
+  .pill.on{background:var(--azul);color:#fff;box-shadow:none}
 
   /* Lista */
   .section-title{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:28px 0 10px}
@@ -93,7 +94,7 @@
   .dock .sum small{display:block;font-size:12px;color:var(--text2)}
   .dock .sum b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .cta{border:0;border-radius:14px;height:46px;padding:0 20px;font-size:16px;font-weight:600;cursor:pointer;
-    background:var(--text);color:#fff;transition:opacity .2s,transform .15s}
+    background:var(--azul);color:#fff;transition:opacity .2s,transform .15s}
   .cta:active{transform:scale(.97)}
   .cta:disabled{opacity:.25;cursor:default}
 
@@ -138,7 +139,7 @@
   .codebox{margin:18px auto 0;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px;max-width:320px}
   .codebox small{display:block;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
   .codebox b{display:block;font-size:30px;letter-spacing:.06em;margin-top:2px}
-  .link-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;height:52px;border-radius:14px;background:var(--text);color:#fff;text-decoration:none;font-size:17px;font-weight:600}
+  .link-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;height:52px;border-radius:14px;background:var(--azul);color:#fff;text-decoration:none;font-size:17px;font-weight:600}
   .ghost{display:block;margin:10px auto 0;border:0;background:none;color:var(--text2);font-size:15px;cursor:pointer;padding:8px}
   @media (max-width:430px){
     .steps{grid-template-columns:1fr;gap:8px}
@@ -160,7 +161,7 @@
   <section class="hero">
     <p class="eyebrow">Sob encomenda</p>
     <h1>Lista de Umbanda.</h1>
-    <p>Monte a lista do terreiro ou da sua obrigação. A gente confere tudo com o fornecedor e te chama no WhatsApp com o orçamento.</p>
+    <p>Chega de correr de loja em loja. Monte a lista do terreiro ou da sua obrigação e deixe o resto com a gente: <b>conferimos item por item, organizamos tudo e enviamos até você.</b></p>
 
     <div class="steps">
       <div class="step"><div class="n">1</div><div><b>Monte a lista</b><small>Escolha os itens e as quantidades</small></div></div>
