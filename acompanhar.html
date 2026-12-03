@@ -123,10 +123,8 @@
 // ===== CONFIGURAÇÃO =====
 const WHATSAPP = "5521995915471";
 
-// Planilha Google "Pedidos – Lista de Umbanda (Casa da Cigana)", publicada como CSV.
-// Colunas: Código | Etapa | Itens (;) | Total | Previsão | Rastreio | Observação | datas de cada etapa (6 colunas)
-// Se ficar vazio, a página usa os pedidos de exemplo abaixo.
-const PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTL-glMSTwFgsStNSxHTtUIUNmtER6nEh1nXddWfO_lc4HQRsU0aqlMcseXOV5I8XOWbiuPpr7YugF5/pub?gid=0&single=true&output=csv";
+// Programa do Google (Apps Script) que lê a planilha de pedidos e devolve só o pedido do código digitado.
+const CONSULTA_URL = "https://script.google.com/macros/s/AKfycbzC5c-4xyQaESNm5ardjRXY6bD2P6Mp1NxobGUe3yJKvJlP2siCvkNOm5tw1JESxE-8JA/exec";
 
 const ETAPAS = [
   {t:"Lista recebida",            x:"Recebemos sua lista e já estamos conferindo."},
@@ -137,47 +135,16 @@ const ETAPAS = [
   {t:"Entregue",                  x:"Pedido entregue. Axé!"},
 ];
 
-const EXEMPLOS = {
-  "UMB-4821": {etapa:5, itens:"2x Vela de 7 dias branca;1x Guia de Oxalá · branca;3x Banho de arruda e guiné;1x Alguidar de barro médio",
-    total:"R$ 68,30", previsao:"10/12", rastreio:"AA123456789BR", datas:"28/11 14:02|28/11 16:40|29/11 09:15|01/12 11:30|02/12 17:05", obs:""},
-  "UMB-1307": {etapa:2, itens:"4x Vela de 7 dias vermelha;2x Charuto;1x Fita de cetim · rolo", total:"R$ 55,60",
-    previsao:"", rastreio:"", datas:"02/12 10:21|02/12 15:48", obs:"A vela vermelha está em falta no fornecedor. Sugerimos a de 7 dias vermelha e branca, mesmo preço."},
-  "UMB-9050": {etapa:6, itens:"1x Pemba branca;1x Pó de pemba · pacote;2x Incenso de arruda · caixa", total:"R$ 23,50",
-    previsao:"", rastreio:"AB987654321BR", datas:"20/11 09:00|20/11 11:12|20/11 13:40|21/11 10:05|22/11 16:30|26/11 12:44", obs:""},
-};
-
 // ===== FUNCIONAMENTO =====
 const $ = id => document.getElementById(id);
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const zap = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function parseCSV(txt){
-  const rows = []; let row = [], cell = "", q = false;
-  for (let i = 0; i < txt.length; i++){
-    const c = txt[i];
-    if (q){ if (c === '"' && txt[i+1] === '"'){ cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
-    else if (c === '"') q = true;
-    else if (c === ","){ row.push(cell); cell = ""; }
-    else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
-    else if (c !== "\r") cell += c;
-  }
-  if (cell || row.length){ row.push(cell); rows.push(row); }
-  return rows;
-}
-
 async function buscar(cod){
-  if (!PLANILHA_CSV) return EXEMPLOS[cod] || null;
-  const res = await fetch(PLANILHA_CSV + (PLANILHA_CSV.includes("?") ? "&" : "?") + "t=" + Date.now());
-  const rows = parseCSV(await res.text()).slice(1);
-  const r = rows.find(r => (r[0] || "").trim().toUpperCase() === cod);
-  if (!r) return null;
-  const nomes = ["lista recebida","orcamento enviado","pagamento confirmado","separando","enviado","entregue"];
-  const et = (r[1] || "").trim();
-  let etapa = /^\d+$/.test(et) ? +et : nomes.indexOf(et.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()) + 1;
-  if (!etapa) etapa = 1;
-  return {etapa, itens:r[2] || "", total:r[3] || "", previsao:r[4] || "", rastreio:r[5] || "", obs:r[6] || "",
-    datas:r.slice(7, 13).map(x => (x || "").trim()).join("|")};
+  const res = await fetch(CONSULTA_URL + "?codigo=" + encodeURIComponent(cod));
+  const r = await res.json();
+  return r.ok ? r : null;
 }
 
 function render(cod, p){
