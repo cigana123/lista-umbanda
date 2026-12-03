@@ -974,23 +974,35 @@ async function enviar(){
   $("err").textContent = "";
   const btn = $("send"); btn.disabled = true; btn.lastChild.textContent = " Enviando…";
   try {
-    const res = await fetch(ENVIO_URL, {method:"POST", body: JSON.stringify({
-      nome, whatsapp: zap, cep, obs, site: $("site").value,
+    const envio = window.envioId || (window.envioId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+    const corpo = JSON.stringify({
+      nome, whatsapp: zap, cep, obs, site: $("site").value, envio,
       itens: s.map(([p, q]) => ({c: p[0], n: p[1], q, p: p[2]}))
-    })});
-    const r = await res.json();
+    });
+    let r = null, ultimoErro = null;
+    for (let t = 1; t <= 3 && !r; t++){
+      if (t > 1) btn.lastChild.textContent = " Conexão lenta, tentando de novo…";
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+      try { const res = await fetch(ENVIO_URL, {method:"POST", body: corpo, signal: ctl.signal}); r = await res.json(); }
+      catch(e){ ultimoErro = e; }
+      finally { clearTimeout(timer); }
+    }
+    if (!r) throw ultimoErro || new Error("network");
     if (!r.ok) throw new Error(r.erro || "erro");
-    const codigo = r.codigo;
+    const codigo = r.codigo; window.envioId = null;
+    try { const L = JSON.parse(localStorage.getItem("meusPedidos") || "[]").filter(c => c !== codigo); L.unshift(codigo); localStorage.setItem("meusPedidos", JSON.stringify(L.slice(0, 10))); } catch(e){}
+    try { navigator.clipboard && navigator.clipboard.writeText(codigo).catch(() => {}); } catch(e){}
     document.querySelector(".sheet-body").innerHTML = `<div class="done-view">
       <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <h3>Lista enviada</h3>
-      <p>Recebemos sua lista. Vamos conferir tudo e te chamar no WhatsApp com o orçamento. Guarde o código para acompanhar o pedido.</p>
-      <div class="codebox"><small>Código do pedido</small><b>${codigo}</b></div>
+      <p>Recebemos sua lista. Vamos conferir tudo e te chamar no WhatsApp com o orçamento. O código já fica salvo neste aparelho e também vai na nossa mensagem.</p>
+      <div class="codebox"><small>Código do pedido</small><b>${codigo}</b><button class="ghost" id="copiarCod" style="margin-top:8px">Copiar código</button></div>
       <a class="link-btn" href="acompanhar.html#${codigo}">Acompanhar pedido</a>
       <button class="ghost" id="nova">Fazer uma nova lista</button></div>`;
     $("sheetTitle").textContent = "Pronto";
+    $("copiarCod").onclick = () => { try { navigator.clipboard.writeText(codigo); $("copiarCod").textContent = "Copiado ✓"; } catch(e){} };
   } catch(e){
-    $("err").textContent = e.message && e.message !== "erro" && !/fetch|JSON|network/i.test(e.message) ? e.message : "Não foi possível enviar agora. Confira sua internet e tente de novo.";
+    $("err").textContent = e.message && e.message !== "erro" && !/fetch|JSON|network|abort/i.test(e.message) && e.name !== "AbortError" ? e.message : "Não foi possível enviar agora. Confira sua internet e tente de novo.";
     btn.disabled = false; btn.lastChild.textContent = " Enviar lista";
   }
 }

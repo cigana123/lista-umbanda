@@ -105,7 +105,89 @@
 
   .demo{font-size:12px;color:var(--text3);text-align:center;margin-top:22px;line-height:1.5}
   .demo button{border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:0 2px}
+  /* ===== Orçamento + Pix ===== */
+  .orc{padding:0;overflow:hidden;box-shadow:0 0 0 2px var(--laranja),var(--shadow)}
+  .orc-h{padding:18px 20px 14px;background:linear-gradient(135deg,rgba(232,132,17,.14),rgba(31,61,156,.06))}
+  .orc-h .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--laranja)}
+  .orc-h h2{font-size:22px;letter-spacing:-.02em;margin:4px 0 0;line-height:1.2}
+  .orc-h p{font-size:15px;color:var(--text2);margin:6px 0 0;line-height:1.4}
+  .orc-b{padding:6px 20px 20px}
+  .oi-l{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .oi-l:first-child{border-top:0}
+  .oi-l .ico{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+  .ico.ok{background:var(--green)} .ico.no{background:#c5c5ca} .ico.tr{background:var(--laranja)}
+  .oi-l .nm{flex:1;min-width:0;line-height:1.35}
+  .oi-l .nm small{display:block;font-size:13px;color:var(--text3);margin-top:2px}
+  .oi-l.falta .nm{color:var(--text3);text-decoration:line-through}
+  .oi-l.falta .nm small{text-decoration:none}
+  .oi-l .vl{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text2)}
+  .somas{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+  .somas div{display:flex;justify-content:space-between;padding:3px 0;color:var(--text2);font-variant-numeric:tabular-nums}
+  .somas .grande{font-size:22px;font-weight:700;color:var(--text);padding-top:8px;letter-spacing:-.02em}
+  .btn-big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border:0;border-radius:16px;margin-top:16px;
+    background:var(--laranja);color:#fff;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(232,132,17,.35)}
+  .btn-big:active{transform:scale(.98)}
+  .btn-big.verde{background:var(--green);box-shadow:0 6px 18px rgba(30,142,62,.3)}
+  .btn-sec{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;border-radius:14px;margin-top:10px;
+    background:var(--fill);font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--text)}
+  .btn-sec svg,.btn-big svg{width:20px;height:20px}
+  .nota{font-size:13px;color:var(--text3);text-align:center;margin-top:12px;line-height:1.45}
+
+  .pix-valor{text-align:center;margin:6px 0 2px}
+  .pix-valor small{display:block;font-size:13px;color:var(--text3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .pix-valor b{font-size:36px;letter-spacing:-.03em}
+  .qr{width:220px;height:220px;margin:14px auto 6px;padding:12px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line) inset}
+  .qr svg{display:block;width:100%;height:100%}
+  .passos-pix{list-style:none;padding:0;margin:14px 0 0;counter-reset:p}
+  .passos-pix li{display:flex;gap:10px;font-size:14px;color:var(--text2);padding:5px 0;line-height:1.4}
+  .passos-pix li::before{counter-increment:p;content:counter(p);flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .copia{display:flex;gap:8px;align-items:center;margin-top:14px;background:var(--fill);border-radius:14px;padding:10px 10px 10px 14px}
+  .copia code{flex:1;min-width:0;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .copia .mini{background:var(--azul);color:#fff;box-shadow:none;padding:9px 14px}
+  .ok-card{text-align:center;padding:26px 20px}
+  .ok-card .big{width:60px;height:60px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 12px}
+  .ok-card .big svg{width:30px;height:30px}
+  .ok-card h2{font-size:22px;margin:0;letter-spacing:-.02em}
+  .ok-card p{font-size:15px;color:var(--text2);margin:8px 0 0;line-height:1.45}
+
+  .alerta{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#fff4e5;color:#7a4300;font-size:14px;line-height:1.45}
+  .alerta b{color:#4d2a00}
+  .digitos{display:flex;gap:10px;margin-top:14px}
+  .digitos input{flex:1;min-width:0;height:52px;border:0;border-radius:14px;background:var(--fill);padding:0 16px;font-size:22px;font-weight:600;letter-spacing:.3em;text-align:center;outline:none}
+  .digitos input:focus{box-shadow:0 0 0 3px var(--laranja)}
+  .erro{font-size:14px;font-weight:600;color:#c0392b;margin-top:10px}
+  .erro:empty{display:none}
+  .carregando{opacity:.55;pointer-events:none}
+  /* ===== frete ===== */
+  .rota{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:12px 14px;background:var(--fill);border-radius:14px;font-size:13px;color:var(--text2)}
+  .rota .pts{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .rota .pts i{width:8px;height:8px;border-radius:50%;background:#1d1d1f}
+  .rota .pts i.fim{border-radius:2px}
+  .rota .pts b{width:2px;height:16px;background:#c7c7cc}
+  .rota .tx{flex:1;line-height:1.55}
+  .rota .tx strong{color:var(--text);font-weight:600}
+  .rota .km{font-size:13px;font-weight:700;color:var(--text);text-align:right;white-space:nowrap}
+  .fsec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin:16px 0 6px}
+  .opc{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:16px;background:#fff;
+    box-shadow:0 0 0 1px var(--line) inset;margin-top:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:box-shadow .15s,background .15s}
+  .opc.on{box-shadow:0 0 0 2px #1d1d1f inset;background:#fafafa}
+  .opc .vei{flex:none;width:64px;height:44px;display:grid;place-items:center}
+  .opc .vei svg{width:60px;height:40px}
+  .opc .inf{flex:1;min-width:0}
+  .opc .inf b{display:flex;align-items:center;gap:6px;font-size:16px}
+  .opc .inf b .pes{font-size:12px;font-weight:600;color:var(--text2)}
+  .opc .inf small{display:block;font-size:13px;color:var(--text2);margin-top:2px}
+  .opc .inf small.rap{color:var(--green);font-weight:600}
+  .opc .pr{font-size:16px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .opc .pr em{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--text3);text-align:right}
+  .aviso-est{font-size:12px;color:var(--text3);margin:10px 2px 0;line-height:1.45}
+  .btn-big:disabled{background:#c7c7cc;box-shadow:none;cursor:default}
+  .meus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:rgba(255,255,255,.85)}
+  .meus:empty{display:none}
+  .meus button{border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:600;letter-spacing:.03em;cursor:pointer}
+  .meus button.on{background:#fff;color:var(--azul)}
 </style>
+<script src="qrcode.js"></script>
 </head>
 <body>
 
@@ -124,6 +206,7 @@
       <button class="btn" type="submit">Ver</button>
     </form>
     <div class="msg" id="msg"></div>
+    <div class="meus" id="meus"></div>
   </section>
 
   <div id="out"></div>
@@ -153,8 +236,7 @@ const sino = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 async function buscar(cod){
-  const res = await fetch(CONSULTA_URL + "?codigo=" + encodeURIComponent(cod));
-  const r = await res.json();
+  const r = await pedir(CONSULTA_URL + "?codigo=" + encodeURIComponent(cod));
   return r.ok ? r : null;
 }
 
@@ -180,7 +262,9 @@ function render(cod, p){
     .map(s => `<div class="li"><span>${esc(s)}</span><span></span></div>`).join("");
 
   const ajuda = `Olá! Tenho uma dúvida sobre o pedido ${cod}.`;
-  $("out").innerHTML = `
+  COD = cod;
+  const orcando = n === 2;
+  $("out").innerHTML = (orcando ? `<div id="acao"></div>` : "") + `
     <div class="card">
       <div class="top">
         <div><div class="code">PEDIDO ${esc(cod)}</div><div class="status">${esc(atual.t)}</div>
@@ -192,11 +276,144 @@ function render(cod, p){
       ${p.obs ? `<div class="obs"><div class="oi">${sino}</div><div><div class="ot">Recado da loja</div><div class="om">${esc(p.obs)}</div></div></div>` : ""}
       <ul class="timeline${fim ? " final" : ""}">${linhas}</ul>
     </div>
-    ${itens ? `<div class="card items"><p class="sec">Itens da lista</p>${itens}
+    ${itens && !orcando ? `<div class="card items"><p class="sec">Itens da lista</p>${itens}
       ${p.total ? `<div class="li tot"><span>Total</span><span>${esc(p.total)}</span></div>` : ""}</div>` : ""}
     <div class="card"><a class="help" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(ajuda)}" target="_blank" rel="noopener">
       <div class="ic">${zap}</div><div><b>Falar com a loja</b><small>Tire dúvidas pelo WhatsApp</small></div><span class="chev">›</span></a></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { $("out").querySelector(".bar i").style.width = pct + "%"; }));
+  if (orcando){ ORC = null; ESCOLHA = ""; const f = fimSalvo(cod); if (f) abrirOrcamento(f); else desenharAcao(); }
+}
+
+// Busca com limite de tempo: o Google às vezes não responde; tenta de novo sozinho (até 3 vezes).
+async function pedir(url, opt, tentativas = 3){
+  for (let i = 1; ; i++){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+    try { const r = await fetch(url, Object.assign({signal: ctl.signal}, opt || {})); return await r.json(); }
+    catch(e){ if (i >= tentativas) throw e; }
+    finally { clearTimeout(t); }
+  }
+}
+
+// ===== ORÇAMENTO E PIX (cliente confirma com os 4 últimos dígitos do WhatsApp) =====
+const brl = v => (+v || 0).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+let ORC = null, COD = "";
+const fimSalvo = cod => { try { return sessionStorage.getItem("fim_" + cod) || ""; } catch(e){ return ""; } };
+
+async function abrirOrcamento(fim){
+  $("acao").classList.add("carregando");
+  try {
+    const r = await pedir(CONSULTA_URL + "?codigo=" + encodeURIComponent(COD) + "&fim=" + encodeURIComponent(fim));
+    if (!r.ok){ ORC = null; desenharAcao(r.erro || "Não foi possível abrir o orçamento."); return; }
+    try { sessionStorage.setItem("fim_" + COD, fim); } catch(e){}
+    ORC = Object.assign(r, {fim}); desenharAcao();
+  } catch(e){ desenharAcao("Sem conexão agora. Tente de novo em instantes."); }
+  finally { $("acao").classList.remove("carregando"); }
+}
+
+async function enviarAcao(acao){
+  $("acao").classList.add("carregando");
+  try {
+    const r = await pedir(CONSULTA_URL, {method: "POST", body: JSON.stringify({acao, codigo: COD, fim: ORC.fim, entrega: ESCOLHA})});
+    if (!r.ok){ desenharAcao(r.erro || "Não foi possível agora. Tente de novo."); return; }
+    ORC = Object.assign(r, {fim: ORC.fim}); desenharAcao();
+    window.scrollTo({top: $("acao").offsetTop - 70, behavior: "smooth"});
+  } catch(e){ desenharAcao("Sem conexão agora. Tente de novo em instantes."); }
+  finally { $("acao").classList.remove("carregando"); }
+}
+
+const ICONES = {
+  moto:`<svg viewBox="0 0 60 40"><ellipse cx="30" cy="35" rx="26" ry="3" fill="#000" opacity=".08"/><circle cx="14" cy="28" r="7" fill="none" stroke="#1d1d1f" stroke-width="3.2"/><circle cx="46" cy="28" r="7" fill="none" stroke="#1d1d1f" stroke-width="3.2"/><path d="M14 28 L24 18 H36 L46 28" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round"/><path d="M24 18 l-3-6 h8" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/><rect x="27" y="10" width="12" height="9" rx="2" fill="#e88411"/><path d="M38 18 l4-7 h5" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg>`,
+  carro:`<svg viewBox="0 0 60 40"><ellipse cx="30" cy="35" rx="27" ry="3" fill="#000" opacity=".08"/><path d="M5 27 v-6 c0-2 1-3 3-4 l7-2 6-6 c1-1 2-2 4-2 h12 c2 0 3 1 4 2 l6 6 6 1 c2 0 3 2 3 4 v7 z" fill="#1d1d1f"/><path d="M23 10 h6 v6 h-11 z M32 10 h5 l5 6 h-10 z" fill="#9fb4ff" opacity=".85"/><circle cx="16" cy="28" r="5.5" fill="#fff" stroke="#1d1d1f" stroke-width="3"/><circle cx="45" cy="28" r="5.5" fill="#fff" stroke="#1d1d1f" stroke-width="3"/></svg>`,
+  caixa:`<svg viewBox="0 0 60 40"><ellipse cx="30" cy="35" rx="18" ry="3" fill="#000" opacity=".08"/><path d="M14 12 l16-7 16 7 v19 l-16 6 -16-6 z" fill="#f4c56d"/><path d="M14 12 l16 6 16-6 M30 18 v19" fill="none" stroke="#b07a17" stroke-width="2"/><path d="M22 8.5 l16 6.5" stroke="#fff" stroke-width="3" opacity=".7"/></svg>`
+};
+let ESCOLHA = "";
+const GRUPOS = {rapida: "Entrega rápida no Rio · motorista de app", correios: "Correios"};
+function blocoEntrega(o){
+  const r = o.rota; let g = "";
+  let h = `<div class="fsec" style="margin-top:20px">Como você quer receber?</div>`;
+  if (r) h += `<div class="rota"><div class="pts"><i></i><b></b><i class="fim"></i></div>
+    <div class="tx"><strong>Casa da Cigana</strong><br><strong>Você</strong>${r.bairro ? " · " + esc(r.bairro) : ""}</div>
+    <div class="km">${String(r.km).replace(".", ",")} km<br><span style="font-weight:500;color:var(--text3)">≈ ${r.min} min</span></div></div>`;
+  o.entregas.forEach(f => {
+    if (f.grupo !== g){ g = f.grupo; h += `<div class="fsec">${GRUPOS[g] || ""}</div>`; }
+    const rap = f.grupo === "rapida";
+    const prazo = rap ? (r ? `Mesmo dia · cerca de ${r.min} min de trajeto` : "Entrega no mesmo dia") : (f.prazo || "");
+    h += `<button class="opc${ESCOLHA === f.id ? " on" : ""}" data-frete="${f.id}"><span class="vei">${ICONES[rap ? f.id : "caixa"]}</span>
+      <span class="inf"><b>${esc(f.nome)}${f.id === "moto" ? ' <span class="pes">· até 5 kg</span>' : f.id === "carro" ? ' <span class="pes">· itens grandes</span>' : ""}</b><small class="${rap ? "rap" : ""}">${esc(prazo)}</small></span>
+      <span class="pr">${brl(f.p)}${rap ? "<em>estimado</em>" : ""}</span></button>`;
+  });
+  if (o.entregas.some(f => f.grupo === "rapida")) h += `<p class="aviso-est">O valor de moto e carro é uma estimativa pela distância e pelo preço do dia, já com tudo incluso. Você paga só o que aparece aqui.</p>`;
+  return h;
+}
+
+function qrSvg(texto){
+  if (typeof qrcode !== "function") return "";
+  let q;
+  try { q = qrcode(0, "M"); q.addData(texto); q.make(); } catch(e){ return ""; }
+  return q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+}
+
+function desenharAcao(msgErro){
+  const box = $("acao"); if (!box) return;
+  const ajuda = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+  if (!ORC){
+    box.innerHTML = `<div class="card orc"><div class="orc-h"><div class="k">Falta só você</div><h2>Seu orçamento está pronto</h2>
+      <p>Para ver o orçamento e pagar, digite os <b>4 últimos números do seu WhatsApp</b>.</p></div>
+      <div class="orc-b"><form class="digitos" id="fimForm"><input id="fim" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      <button class="btn" type="submit">Ver</button></form><div class="erro">${msgErro ? esc(msgErro) : ""}</div></div></div>`;
+    return;
+  }
+  const o = ORC;
+  if (!o.pronto){ box.innerHTML = ""; return; }
+  if (o.etapa >= 3){ box.innerHTML = ""; return; }
+  const erro = msgErro ? `<div class="erro">${esc(msgErro)}</div>` : "";
+  const temEnt = !!(o.entregas && o.entregas.length);
+  if (temEnt && !ESCOLHA && o.entregas.length === 1) ESCOLHA = o.entregas[0].id;
+  const sel = temEnt ? o.entregas.find(f => f.id === ESCOLHA) : null;
+  const totalTela = temEnt ? o.subtotal + (sel ? sel.p : 0) : o.total;
+  if (!o.aprovado){
+    const linhas = o.itens.map(i => {
+      if (i.s === "falta") return `<div class="oi-l falta"><span class="ico no">✕</span><div class="nm">${i.q}x ${esc(i.n)}<small>Em falta no momento</small></div><span class="vl">—</span></div>`;
+      if (i.s === "troca") return `<div class="oi-l"><span class="ico tr">↺</span><div class="nm">${i.q}x ${esc(i.t || i.n)}<small>No lugar de ${esc(i.n)}</small></div><span class="vl">${brl(i.v)}</span></div>`;
+      return `<div class="oi-l"><span class="ico ok">✓</span><div class="nm">${i.q}x ${esc(i.n)}</div><span class="vl">${brl(i.v)}</span></div>`;
+    }).join("");
+    box.innerHTML = `<div class="card orc">
+      <div class="orc-h"><div class="k">Falta só você</div><h2>Seu orçamento está pronto</h2>
+        <p>Conferimos sua lista item por item. Veja como ficou e aprove para pagar.</p></div>
+      <div class="orc-b">${linhas}
+        ${temEnt ? blocoEntrega(o) : ""}
+        <div class="somas" style="margin-top:16px"><div><span>Itens</span><span>${brl(o.subtotal)}</span></div>
+          ${temEnt ? (sel ? `<div><span>Entrega · ${esc(sel.nome)}</span><span>${brl(sel.p)}</span></div>` : `<div><span>Entrega</span><span>escolha acima</span></div>`)
+            : o.frete ? `<div><span>Frete</span><span>${brl(o.frete)}</span></div>` : ""}
+          <div class="grande"><span>Total</span><span>${brl(totalTela)}</span></div></div>
+        <button class="btn-big" data-acao="aprovar" ${temEnt && !sel ? "disabled" : ""}>${temEnt && !sel ? "Escolha como receber" : o.pixAtivo ? "Aprovar e pagar com Pix" : "Aprovar orçamento"}</button>
+        <a class="btn-sec" href="${ajuda(`Olá! Sobre o orçamento do pedido ${COD}, queria mudar/perguntar uma coisa:`)}" target="_blank" rel="noopener">${zap} Quero mudar algo / tirar dúvida</a>
+        ${o.previsao ? `<p class="nota">Previsão de entrega: ${esc(o.previsao)}</p>` : ""}${erro}
+      </div></div>`;
+    return;
+  }
+  if (o.avisou){
+    box.innerHTML = `<div class="card ok-card"><div class="big">${check}</div><h2>Recebemos seu aviso!</h2>
+      <p>Assim que o pagamento aparecer na nossa conta, esta página muda para <b>Pagamento confirmado</b> e começamos a separar seu pedido.</p></div>`;
+    return;
+  }
+  if (!o.pix){
+    box.innerHTML = `<div class="card ok-card"><div class="big">${check}</div><h2>Orçamento aprovado!</h2>
+      <p>Fale com a gente no WhatsApp para combinar o pagamento.</p>
+      <a class="btn-big verde" href="${ajuda(`Olá! Aprovei o orçamento do pedido ${COD} (${brl(o.total)}). Como faço o pagamento?`)}" target="_blank" rel="noopener">${zap} Combinar pagamento</a></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="card orc">
+    <div class="orc-h"><div class="k">Orçamento aprovado ✓</div><h2>Pague com Pix</h2>
+      <p>Use o QR Code ou o código copia e cola. O valor já vem preenchido.</p></div>
+    <div class="orc-b">
+      <div class="pix-valor"><small>Valor</small><b>${brl(o.total)}</b>${o.entrega ? `<div style="font-size:13px;color:var(--text3);margin-top:2px">Itens ${brl(o.subtotal)} + entrega ${esc((o.entregas.find(f => f.id === o.entrega) || {}).nome || "")} ${brl(o.frete)}</div>` : ""}</div>
+      ${(q => q ? `<div class="qr">${q}</div>` : "")(qrSvg(o.pix.codigo))}
+      <div class="copia"><code>${esc(o.pix.codigo)}</code><button class="mini" data-copy="${esc(o.pix.codigo)}">Copiar</button></div>
+      <div class="alerta"><span>⚠️</span><div>Antes de confirmar no app do banco, veja se o recebedor é <b>${esc(o.pix.nome)}</b>. Se aparecer outro nome, <b>não pague</b> e fale com a gente.</div></div>
+      <ol class="passos-pix"><li>Abra o app do seu banco e escolha Pix</li><li>Escaneie o QR Code ou cole o código</li><li>Confira o nome do recebedor e pague</li><li>Volte aqui e toque no botão abaixo</li></ol>
+      <button class="btn-big verde" data-acao="paguei">${zap} Já paguei – enviar comprovante</button>${erro}
+    </div></div>`;
 }
 
 async function consultar(cod){
@@ -210,17 +427,45 @@ async function consultar(cod){
     if (!p){ $("out").innerHTML = ""; $("msg").textContent = "Não encontramos esse código. Confira e tente de novo."; return; }
     render(cod, p);
     history.replaceState(null, "", "#" + cod);
+    guardar(cod);
   } catch(e){ $("msg").textContent = "Não foi possível consultar agora. Tente de novo em instantes."; }
 }
 
 $("form").addEventListener("submit", e => { e.preventDefault(); consultar($("code").value); });
+document.addEventListener("submit", e => {
+  if (e.target.id !== "fimForm") return;
+  e.preventDefault();
+  const f = $("fim").value.replace(/\D/g, "");
+  if (f.length !== 4){ desenharAcao("Digite os 4 últimos números do WhatsApp que você usou na lista."); return; }
+  abrirOrcamento(f);
+});
+document.addEventListener("click", e => {
+  const fr = e.target.closest("[data-frete]"); if (fr && ORC){ ESCOLHA = fr.dataset.frete; desenharAcao(); return; }
+  const b = e.target.closest("[data-acao]"); if (!b || !ORC || b.disabled) return;
+  if (b.dataset.acao === "paguei"){
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Paguei o Pix do pedido ${COD} (${brl(ORC.total)}). Segue o comprovante:`)}`, "_blank");
+  }
+  enviarAcao(b.dataset.acao);
+});
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-demo]"); if (d){ consultar(d.dataset.demo); return; }
   const c = e.target.closest("[data-copy]");
   if (c){ navigator.clipboard?.writeText(c.dataset.copy); c.textContent = "Copiado"; setTimeout(() => c.textContent = "Copiar", 1500); }
 });
+// Códigos guardados neste aparelho: o cliente não precisa copiar nada.
+function meus(){ try { return JSON.parse(localStorage.getItem("meusPedidos") || "[]"); } catch(e){ return []; } }
+function guardar(cod){
+  try { const L = meus().filter(c => c !== cod); L.unshift(cod); localStorage.setItem("meusPedidos", JSON.stringify(L.slice(0, 10))); } catch(e){}
+  desenharMeus(cod);
+}
+function desenharMeus(atual){
+  const L = meus();
+  $("meus").innerHTML = L.length > 1 || (L.length === 1 && L[0] !== atual)
+    ? "Seus pedidos: " + L.map(c => `<button data-demo="${esc(c)}" class="${c === atual ? "on" : ""}">${esc(c)}</button>`).join("") : "";
+}
 const inicial = new URLSearchParams(location.search).get("codigo") || location.hash.slice(1);
 if (inicial) consultar(decodeURIComponent(inicial));
+else if (meus().length) consultar(meus()[0]);
 </script>
 </body>
 </html>
