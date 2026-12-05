@@ -390,7 +390,7 @@
   <div id="list"></div>
   <div class="empty" id="empty">Nada encontrado.<br>Escreva o item na observação ao enviar a lista.</div>
 
-  <p class="note">Valores estimados. O preço final, a disponibilidade e o frete são confirmados no WhatsApp antes do pagamento.</p>
+  <p class="note">Você recebe o orçamento com os valores e o frete no WhatsApp antes de pagar.</p>
   <section class="sobre">
     <div class="destaques">
       <div class="dq"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Só paga depois de aprovar</b><small>O orçamento chega no WhatsApp com valor final e frete.</small></div></div>
@@ -440,7 +440,7 @@
 
 <div class="dock">
   <div class="dock-inner">
-    <div class="sum"><small id="count">Sua lista está vazia</small><b id="total">R$ 0,00</b></div>
+    <div class="sum"><small id="count">Sua lista está vazia</small><b id="total">Nenhum item</b></div>
     <button class="cta" id="review" disabled>Revisar</button>
   </div>
 </div>
@@ -903,6 +903,8 @@ PRODUTOS.sort((a, b) => ordemCat.indexOf(a[0]) - ordemCat.indexOf(b[0]) || a[1].
 // ===== FUNCIONAMENTO =====
 const qtd = PRODUTOS.map(() => 0);
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+// preços escondidos até chegar a lista de custo do fornecedor (true = mostrar de novo)
+const MOSTRAR_PRECOS = false;
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const cats = [...new Set(PRODUTOS.map(p => p[0]))];
 let cat = "Tudo";
@@ -953,7 +955,7 @@ function render(){
     n += items.length;
     html += `<h2 class="section-title">${c}</h2><div class="group">` +
       items.map(([p, i]) => `<div class="row${qtd[i] ? " sel" : ""}" id="r${i}">
-        <div class="info"><div class="t">${p[1]}</div><div class="p">${brl(p[2])}</div></div>
+        <div class="info"><div class="t">${p[1]}</div>${MOSTRAR_PRECOS ? `<div class="p">${brl(p[2])}</div>` : ""}</div>
         <div class="ctl">${control(i)}</div></div>`).join("") + `</div>`;
   });
   $("list").innerHTML = html;
@@ -980,8 +982,14 @@ function summary(){
   const s = chosen();
   const un = s.reduce((a, [, q]) => a + q, 0);
   const tot = s.reduce((a, [p, q]) => a + p[2] * q, 0);
-  $("count").textContent = un ? `${un} ${un === 1 ? "item" : "itens"} · total estimado` : "Sua lista está vazia";
-  $("total").textContent = brl(tot);
+  const itens = `${un} ${un === 1 ? "item" : "itens"}`;
+  if (MOSTRAR_PRECOS){
+    $("count").textContent = un ? `${itens} · total estimado` : "Sua lista está vazia";
+    $("total").textContent = brl(tot);
+  } else {
+    $("count").textContent = un ? "Sua lista" : "Sua lista está vazia";
+    $("total").textContent = un ? itens : "Nenhum item";
+  }
   $("review").disabled = !un;
   guardarRascunho();
 }
@@ -1018,8 +1026,9 @@ function openSheet(){
   if (!$("rev")) { document.querySelector(".sheet-body").innerHTML = corpoOriginal; ligarCep(); }
   const s = chosen();
   const tot = s.reduce((a, [p, q]) => a + p[2] * q, 0);
-  $("rev").innerHTML = s.map(([p, q]) => `<div class="li"><span>${q} × ${p[1]}</span><span>${brl(p[2] * q)}</span></div>`).join("") +
-    `<div class="li tot"><span>Total estimado</span><span>${brl(tot)}</span></div>`;
+  $("rev").innerHTML = s.map(([p, q]) => `<div class="li"><span>${q} × ${p[1]}</span>${MOSTRAR_PRECOS ? `<span>${brl(p[2] * q)}</span>` : ""}</div>`).join("") +
+    (MOSTRAR_PRECOS ? `<div class="li tot"><span>Total estimado</span><span>${brl(tot)}</span></div>`
+      : `<div class="li tot"><span>Valores e frete</span><span>no orçamento</span></div>`);
   $("sheetWrap").classList.add("open");
   document.body.style.overflow = "hidden";
 }
