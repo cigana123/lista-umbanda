@@ -334,7 +334,7 @@ function render(cod, p){
       <ul class="timeline${fim ? " final" : ""}">${linhas}</ul>
     </div>
     ${itens && !orcando ? `<div class="card items"><p class="sec">Itens da lista</p>${itens}
-      ${p.total ? `<div class="li tot"><span>Total</span><span>${esc(p.total)}</span></div>` : ""}</div>` : ""}
+      ${n <= 1 ? `<div class="li tot" style="font-weight:500;color:var(--text3)"><span>Estamos conferindo os itens. Em breve você recebe o orçamento com valores e entrega.</span></div>` : ""}</div>` : ""}
     <div class="card"><a class="help" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(ajuda)}" target="_blank" rel="noopener">
       <div class="ic">${zap}</div><div><b>Falar com a loja</b><small>Tire dúvidas pelo WhatsApp</small></div><span class="chev">›</span></a></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { $("out").querySelector(".bar i").style.width = pct + "%"; }));
